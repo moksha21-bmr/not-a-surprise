@@ -1,0 +1,400 @@
+/* ── PHOTO GALLERY ── */
+.gallery-section {
+  max-width: 700px; /* narrower since portrait is tall, not wide */
+}
+
+.gallery-intro {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.gallery-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted);
+  font-size: 1.1rem;
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.9;
+}
+
+/* ── Upload Zone ── */
+.upload-zone {
+  background: rgba(232,99,122,0.04);
+  border: 2px dashed rgba(232,99,122,0.25);
+  border-radius: var(--radius-card);
+  padding: 48px 32px;
+  text-align: center;
+  margin-bottom: 40px;
+  transition: border-color var(--transition-base), background var(--transition-base);
+}
+
+.upload-zone.drag-over {
+  border-color: var(--rose);
+  background: rgba(232,99,122,0.08);
+}
+
+.upload-icon  { font-size: 2.8rem; margin-bottom: 12px; }
+
+.upload-text {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.upload-sub {
+  font-size: 0.8rem;
+  color: var(--blush);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.upload-btn {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--rose);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 12px 32px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(232,99,122,0.25);
+  cursor: pointer;
+}
+
+.upload-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(232,99,122,0.35);
+}
+
+#photo-file-input { display: none; }
+
+/* ── Slideshow wrapper ── */
+.slideshow-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.slideshow-wrap.active { display: flex; }
+
+/*
+ * STAGE — strict 9:16 portrait frame
+ * ─────────────────────────────────────
+ * aspect-ratio: 9/16 sets the shape.
+ * max-height: 78vh stops it being too tall on landscape monitors.
+ * width: auto lets the browser derive width from the ratio + height.
+ * The image inside uses object-fit: contain so that a true 9:16 photo
+ * fills the frame 100% with ZERO cropping and ZERO letterboxing bars.
+ */
+.slideshow-stage {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  max-height: 78vh;
+  width: auto;
+  min-width: 240px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-stage);
+  background: #f8e8ec;
+  cursor: pointer;
+}
+
+/* Subtle rose vignette at the bottom */
+.slideshow-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(194,65,90,0.18) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/*
+ * SLIDE IMAGES
+ * ─────────────────────────────────────
+ * object-fit: contain  → never crops a single pixel
+ * object-position: center → image is perfectly centred
+ *
+ * Because the stage IS exactly 9:16 and the photos ARE exactly 9:16,
+ * contain == cover here — the image fills the whole frame with no bars.
+ */
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  opacity: 0;
+  transition: opacity 0.75s ease, transform 0.9s ease;
+  transform: scale(1.03);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.slide-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide-img.exit-left {
+  opacity: 0;
+  transform: translateX(-50px) scale(0.97);
+}
+
+.slide-img.exit-right {
+  opacity: 0;
+  transform: translateX(50px) scale(0.97);
+}
+
+/* ── Nav arrows ── */
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.82);
+  border: none;
+  border-radius: 50%;
+  width: 42px; height: 42px;
+  font-size: 1rem;
+  color: var(--deep);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  transition: transform 0.2s, background 0.2s;
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.slide-nav:hover {
+  transform: translateY(-50%) scale(1.1);
+  background: var(--white);
+}
+
+.slide-nav.prev { left: 12px; }
+.slide-nav.next { right: 12px; }
+
+/* ── Autoplay progress bar ── */
+.autoplay-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+  background: var(--grad-rose);
+  width: 0%;
+  transition: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  z-index: 4;
+}
+
+.autoplay-bar.running {
+  width: 100%;
+  transition: width 4.5s linear;
+}
+
+/* ── Counter ── */
+.slide-counter {
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── Dots ── */
+.slide-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 320px;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--blush);
+  cursor: pointer;
+  transition: background var(--transition-base), transform var(--transition-base);
+  border: none;
+}
+
+.dot.active {
+  background: var(--rose);
+  transform: scale(1.4);
+}
+
+/*
+ * THUMBNAILS — 9:16 portrait shape
+ * width × (16/9) = height  →  44 × 1.778 ≈ 78px
+ */
+.thumb-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.thumb {
+  width: 44px;
+  height: 78px;       /* exact 9:16 */
+  border-radius: 8px;
+  object-fit: contain;          /* no cropping on thumbs either */
+  object-position: center center;
+  background: #f8e8ec;          /* soft fill behind transparent edges */
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color var(--transition-base),
+              transform var(--transition-base),
+              box-shadow var(--transition-base);
+  opacity: 0.65;
+}
+
+.thumb:hover  { transform: translateY(-3px); opacity: 1; }
+
+.thumb.active {
+  border-color: var(--rose);
+  opacity: 1;
+  box-shadow: 0 4px 16px rgba(232,99,122,0.35);
+}
+
+/* ── Download buttons ── */
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  color: var(--deep);
+  border: 1.5px solid rgba(232,99,122,0.3);
+  border-radius: var(--radius-pill);
+  padding: 11px 26px;
+  font-size: 0.88rem;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 12px rgba(232,99,122,0.08);
+  cursor: pointer;
+}
+
+.dl-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232,99,122,0.16);
+  border-color: var(--rose);
+}
+
+.dl-all-btn {
+  background: var(--rose);
+  color: var(--white);
+  border-color: var(--rose);
+  box-shadow: 0 4px 20px rgba(232,99,122,0.25);
+}
+
+.dl-all-btn:hover {
+  box-shadow: 0 8px 32px rgba(232,99,122,0.4);
+}
+
+/* ── Lightbox ── */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(20,4,10,0.94);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+#lightbox.open    { display: flex; }
+#lightbox.visible { opacity: 1; }
+
+/*
+ * Lightbox image — portrait priority
+ * max-height: 90vh is the main constraint for tall 9:16 photos.
+ * width: auto derives from the natural image ratio.
+ * object-fit: contain shows the full image with no cropping.
+ */
+#lightbox img {
+  max-height: 90vh;
+  max-width: 92vw;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  object-fit: contain;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  transform: scale(0.93);
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+#lightbox.visible img { transform: scale(1); }
+
+#lb-close {
+  position: absolute;
+  top: 18px; right: 20px;
+  background: rgba(255,255,255,0.13);
+  border: none;
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.2rem;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+#lb-close:hover { background: rgba(255,255,255,0.24); }
+
+#lb-download {
+  position: absolute;
+  bottom: 24px;
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: var(--radius-pill);
+  padding: 10px 24px;
+  color: var(--white);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: background 0.2s;
+  display: inline-block;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+#lb-download:hover { background: rgba(255,255,255,0.24); }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .slideshow-stage {
+    /* On small phones: use 88% viewport width, derive height from 9:16 */
+    width: 88vw;
+    max-height: none;      /* let height be ratio-driven */
+    aspect-ratio: 9 / 16; /* still enforced */
+    min-width: unset;
+  }
+
+  .thumb { width: 36px; height: 64px; }
+  .btn-row { gap: 8px; }
+  .dl-btn  { padding: 10px 18px; font-size: 0.82rem; }
+}

@@ -1,0 +1,45 @@
+/* ── DESIGN TOKENS ── */
+:root {
+  /* Colors */
+  --rose:   #e8637a;
+  --blush:  #f4a7b3;
+  --petal:  #fde8ec;
+  --deep:   #c2415a;
+  --cream:  #fff6f8;
+  --gold:   #d4956a;
+  --text:   #3a1a22;
+  --muted:  #9a6672;
+  --white:  #ffffff;
+
+  /* Gradients */
+  --grad-hero:    linear-gradient(180deg, #fff0f4 0%, var(--cream) 100%);
+  --grad-lock:    linear-gradient(135deg, #fce4ec 0%, #f8bbd0 40%, #e8637a 100%);
+  --grad-closing: linear-gradient(180deg, var(--cream) 0%, #fce4ec 100%);
+  --grad-rose:    linear-gradient(90deg, var(--blush), var(--rose));
+
+  /* Typography */
+  --font-script:  'Pinyon Script', cursive;
+  --font-serif:   'Cormorant Garamond', serif;
+  --font-sans:    'DM Sans', sans-serif;
+
+  /* Spacing */
+  --section-pad: 80px 24px;
+  --max-width:   900px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(232,99,122,0.07);
+  --shadow-hover: 0 16px 48px rgba(232,99,122,0.14);
+  --shadow-stage: 0 20px 60px rgba(232,99,122,0.18), 0 4px 20px rgba(0,0,0,0.08);
+
+  /* Borders */
+  --border-soft: 1px solid rgba(232,99,122,0.12);
+
+  /* Radius */
+  --radius-card: 20px;
+  --radius-pill: 50px;
+  --radius-lg:   24px;
+
+  /* Transitions */
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.7s ease;
+}

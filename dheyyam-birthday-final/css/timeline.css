@@ -1,0 +1,66 @@
+/* ── MEMORIES TIMELINE ── */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px; top: 8px; bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blush) 0%, var(--rose) 50%, var(--blush) 100%);
+}
+
+.memory {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius-card);
+  padding: 28px 32px;
+  box-shadow: var(--shadow-card);
+  border: var(--border-soft);
+  transition: transform var(--transition-base);
+}
+
+.memory:hover {
+  transform: translateX(6px);
+}
+
+.memory::before {
+  content: '';
+  position: absolute;
+  left: -35px; top: 28px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--rose);
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--blush);
+}
+
+.memory-emoji {
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.memory-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  color: var(--deep);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.memory-desc {
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 28px;
+  }
+}

@@ -1,0 +1,44 @@
+/* ── LETTER ── */
+.letter-wrap {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 52px 48px;
+  box-shadow: 0 8px 48px rgba(232,99,122,0.09);
+  border: var(--border-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.letter-wrap::after {
+  content: '🌸';
+  position: absolute;
+  font-size: 8rem;
+  right: -20px; bottom: -20px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 2.1;
+  color: #5a3040;
+  font-style: italic;
+}
+
+.letter-body p + p {
+  margin-top: 20px;
+}
+
+.letter-sign {
+  margin-top: 36px;
+  font-family: var(--font-script);
+  font-size: 2.2rem;
+  color: var(--rose);
+}
+
+@media (max-width: 600px) {
+  .letter-wrap {
+    padding: 32px 24px;
+  }
+}

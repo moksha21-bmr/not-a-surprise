@@ -1,0 +1,92 @@
+/* ── LAYOUT & SHARED ── */
+
+/* Petal canvas */
+.petal-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -40px;
+  font-size: 1.2rem;
+  animation: petalFall linear infinite;
+  opacity: 0.6;
+}
+
+/* Main wrapper */
+#main {
+  opacity: 0;
+  transition: opacity 1s ease 0.3s;
+}
+
+#main.visible {
+  opacity: 1;
+}
+
+/* Sections */
+.section-wrap {
+  position: relative;
+  z-index: 1;
+  padding: var(--section-pad);
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 300;
+  color: var(--deep);
+  margin-bottom: 48px;
+  line-height: 1.2;
+}
+
+/* Divider */
+.divider {
+  text-align: center;
+  color: var(--blush);
+  font-size: 1.4rem;
+  letter-spacing: 12px;
+  margin: 0 auto;
+  padding: 20px 0;
+  opacity: 0.7;
+  position: relative;
+  z-index: 1;
+}
+
+/* Confetti container */
+#confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .section-wrap {
+    padding: 60px 20px;
+  }
+}

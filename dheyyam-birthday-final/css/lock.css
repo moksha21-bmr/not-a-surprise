@@ -1,0 +1,102 @@
+/* ── LOCK SCREEN ── */
+#lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--grad-lock);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+#lock-screen.unlocked {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.lock-petals {
+  font-size: 3rem;
+  animation: floatLock 3s ease-in-out infinite;
+}
+
+.lock-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: var(--white);
+  text-shadow: 0 2px 20px rgba(194,65,90,0.4);
+  text-align: center;
+  padding: 0 20px;
+}
+
+.lock-sub {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.lock-input-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#pw-input {
+  background: rgba(255,255,255,0.25);
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: var(--radius-pill);
+  padding: 14px 28px;
+  font-size: 1.2rem;
+  color: var(--white);
+  text-align: center;
+  letter-spacing: 4px;
+  outline: none;
+  width: 220px;
+  backdrop-filter: blur(8px);
+  transition: border var(--transition-base);
+}
+
+#pw-input::placeholder {
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+}
+
+#pw-input:focus {
+  border-color: var(--white);
+}
+
+#pw-btn {
+  background: var(--white);
+  color: var(--deep);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 13px 36px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+#pw-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.15);
+}
+
+#pw-error {
+  color: var(--white);
+  font-size: 0.82rem;
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  letter-spacing: 1px;
+}
+
+#pw-error.show {
+  opacity: 1;
+}

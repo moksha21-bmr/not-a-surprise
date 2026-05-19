@@ -1,0 +1,49 @@
+/* ── LOVE CARDS ── */
+.love-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.love-card {
+  background: var(--white);
+  border: var(--border-soft);
+  border-radius: var(--radius-card);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: var(--shadow-card);
+}
+
+.love-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.love-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--grad-rose);
+}
+
+.love-card-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+}
+
+.love-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--deep);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.love-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--muted);
+}
